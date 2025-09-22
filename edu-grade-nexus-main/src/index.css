@@ -1,0 +1,171 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Open+Sans:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* EduQuiz Design System - Academic Professional Theme */
+
+@layer base {
+  :root {
+    /* Core Brand Colors */
+    --background: 0 0% 100%;
+    --foreground: 217 33% 17%;
+    
+    /* EduQuiz Primary - Deep Blue */
+    --primary: 217 91% 20%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 217 91% 25%;
+    --primary-light: 217 91% 95%;
+    
+    /* EduQuiz Accent - Gold */
+    --accent: 45 96% 58%;
+    --accent-foreground: 217 33% 17%;
+    --accent-hover: 45 96% 48%;
+    --accent-light: 45 96% 95%;
+    
+    /* Neutrals */
+    --secondary: 210 20% 96%;
+    --secondary-foreground: 217 33% 17%;
+    --muted: 210 20% 96%;
+    --muted-foreground: 217 15% 45%;
+    
+    /* UI Elements */
+    --card: 0 0% 100%;
+    --card-foreground: 217 33% 17%;
+    --border: 217 20% 90%;
+    --input: 217 20% 90%;
+    --ring: 217 91% 20%;
+    
+    /* Status Colors */
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    --success-light: 142 71% 95%;
+    
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --warning-light: 38 92% 95%;
+    
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --destructive-light: 0 72% 95%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-hover)));
+    --gradient-accent: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--accent-hover)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+    
+    /* Shadows */
+    --shadow-soft: 0 2px 8px -2px hsl(var(--primary) / 0.1);
+    --shadow-medium: 0 4px 16px -4px hsl(var(--primary) / 0.15);
+    --shadow-strong: 0 8px 24px -8px hsl(var(--primary) / 0.2);
+    
+    /* Layout */
+    --radius: 0.75rem;
+    --radius-sm: 0.5rem;
+    --radius-lg: 1rem;
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+  
+  /* Typography */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  /* Educational Card Animations */
+  .edu-card {
+    @apply bg-card border border-border rounded-lg p-6 shadow-[var(--shadow-soft)] transition-[var(--transition-smooth)] hover:shadow-[var(--shadow-medium)];
+  }
+  
+  .edu-card-interactive {
+    @apply edu-card hover:scale-[1.02] cursor-pointer;
+  }
+  
+  /* Progress Indicators */
+  .progress-ring {
+    @apply relative inline-flex items-center justify-center;
+  }
+  
+  /* Button Variants */
+  .btn-hero {
+    @apply bg-[var(--gradient-hero)] text-primary-foreground border-0 shadow-[var(--shadow-medium)] hover:shadow-[var(--shadow-strong)] hover:scale-105 transition-[var(--transition-bounce)];
+  }
+  
+  .btn-accent {
+    @apply bg-accent text-accent-foreground hover:bg-[hsl(var(--accent-hover))] transition-[var(--transition-smooth)];
+  }
+  
+  .btn-success {
+    @apply bg-success text-success-foreground hover:bg-success/90 transition-[var(--transition-smooth)];
+  }
+  
+  /* Status Indicators */
+  .status-pending {
+    @apply bg-warning-light text-warning border border-warning/20;
+  }
+  
+  .status-completed {
+    @apply bg-success-light text-success border border-success/20;
+  }
+  
+  .status-graded {
+    @apply bg-primary-light text-primary border border-primary/20;
+  }
+  
+  /* Quiz Option Cards */
+  .quiz-option {
+    @apply edu-card-interactive border-2 hover:border-primary/50 data-[selected=true]:border-primary data-[selected=true]:bg-primary-light;
+  }
+  
+  /* Confetti Animation */
+  @keyframes confetti-fall {
+    0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+  
+  .confetti {
+    @apply absolute animate-[confetti-fall_3s_ease-in-out_infinite];
+  }
+  
+  /* Mobile Responsiveness */
+  @media (max-width: 768px) {
+    .edu-card {
+      @apply mx-2 p-4;
+    }
+    
+    .container {
+      @apply px-2;
+    }
+  }
+}
